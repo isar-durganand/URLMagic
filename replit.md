@@ -1,8 +1,8 @@
-# Flask URL Shortener
+# Flask URL Shortener - Full Featured Edition
 
 ## Overview
 
-This is a complete, self-contained URL shortener web application built with Python and Flask. The application allows users to convert long URLs into short, shareable 6-character alphanumeric codes with automatic redirect functionality. It features deduplication (returns existing short URL if already shortened), proper error handling, and a responsive Bootstrap-powered dark theme interface.
+This is a complete, professional-grade URL shortener web application built with Python and Flask. The application provides comprehensive URL management with advanced analytics, custom aliases, expiration controls, and a full administrative dashboard. It features real-time click tracking, interactive charts, RESTful API endpoints, and enterprise-level features like URL validation, status management, and detailed visitor analytics.
 
 ## User Preferences
 
@@ -11,30 +11,42 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Backend Architecture
-- **Framework**: Flask with SQLAlchemy ORM for database operations
-- **Database Model**: Single `Urls` table with columns for ID, long URL, and unique 6-character short code
-- **Short Code Generation**: Random alphanumeric string generation with uniqueness validation
-- **URL Deduplication**: Checks for existing URLs before creating new short codes
-- **Error Handling**: 404 responses for non-existent short codes, flash messaging for user feedback
+- **Framework**: Flask with SQLAlchemy ORM and comprehensive route handling
+- **Database Models**: 
+  - `Urls` table: Enhanced with custom aliases, descriptions, expiration dates, status flags
+  - `UrlClick` table: Detailed analytics tracking with visitor information
+- **Short Code Generation**: Configurable length alphanumeric generation with collision avoidance
+- **URL Validation**: Advanced validation preventing malicious URLs (javascript:, data:, file: schemes)
+- **Analytics Engine**: Real-time click tracking with IP, user agent, and referrer capture
+- **API Layer**: RESTful JSON endpoints for programmatic access
+- **Error Handling**: Custom 404/500 pages, comprehensive exception handling with rollback
 
 ### Frontend Architecture
-- **Template Engine**: Jinja2 templates with base template inheritance
-- **Styling**: Bootstrap 5.3.2 with Replit dark theme
-- **Icons**: Font Awesome for visual enhancement
-- **Responsive Design**: Mobile-first approach with Bootstrap grid system
-- **User Interface**: Single-page form interface with real-time feedback via flash messages
+- **Template System**: Advanced Jinja2 templates with multiple specialized views
+  - Analytics dashboard with interactive charts
+  - URL management interface with search and pagination
+  - Individual URL analytics with detailed metrics
+- **Styling**: Bootstrap 5.3.2 with Replit dark theme and custom components
+- **Charts**: Chart.js integration for visual analytics representation
+- **Icons**: Font Awesome 6.0.0 for comprehensive iconography
+- **Interactive Features**: Copy-to-clipboard, collapsible forms, real-time feedback
+- **Responsive Design**: Mobile-optimized with advanced Bootstrap grid layouts
 
 ### Database Design
-- **Storage**: SQLite database (configurable to PostgreSQL via environment variables)
-- **Schema**: Simple two-column mapping between long URLs and short codes
-- **Indexing**: Short code column is indexed for fast lookups
-- **Connection Management**: Pool recycling and pre-ping for connection reliability
+- **Storage**: PostgreSQL with proper foreign key relationships and constraints
+- **Enhanced Schema**: 
+  - URLs with custom aliases, descriptions, expiration control, status management
+  - Click analytics with visitor tracking and timestamp precision
+- **Indexing**: Optimized indexes on short codes, custom aliases, and click timestamps
+- **Connection Management**: Advanced pool management with health checks and auto-recovery
+- **Data Integrity**: Cascading deletes and proper relationship management
 
 ### Application Flow
-- **URL Shortening**: POST to root route generates unique short code and stores mapping
-- **Redirect Service**: GET requests to `/<short_code>` perform 301 redirects to original URLs
-- **Deduplication Logic**: Returns existing short URL if long URL already exists in database
-- **Validation**: URL format validation and empty form handling with user feedback
+- **Advanced URL Shortening**: Multi-step validation, custom alias support, expiration handling
+- **Enhanced Redirect Service**: Status checking, analytics recording, expiration validation
+- **Analytics Pipeline**: Real-time click capture → database storage → dashboard visualization
+- **Management Interface**: Search, filter, bulk operations, status controls
+- **API Integration**: JSON endpoints for external system integration
 
 ## External Dependencies
 
